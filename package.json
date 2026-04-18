@@ -1,0 +1,15 @@
+{
+  "name": "store-ratings-root",
+  "version": "1.0.0",
+  "scripts": {
+    "db:setup": "psql -U postgres -d store_ratings -f backend/db-schema.sql && psql -U postgres -d store_ratings -f seed-data.sql",
+    "start:backend": "cd backend && npm run dev",
+    "start:frontend": "cd frontend && npm run dev",
+    "start": "start.bat",
+    "dev": "concurrently \"npm run start:backend\" \"wait-on http://localhost:5000/health && npm run start:frontend\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "wait-on": "^7.2.0"
+  }
+}
